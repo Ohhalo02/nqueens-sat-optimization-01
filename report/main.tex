@@ -199,22 +199,25 @@ The CP model uses $N$ integer variables $Q=\{q_1,\dots,q_N\}$. Variable $q_i\in\
 \end{align}
 Régin's matching algorithm is one possible way to enforce GAC for \texttt{AllDifferent} \cite{regin1994filtering}. This model does not establish which propagators or presolve steps either CP solver used in a particular run.
 
+\par\penalty0
+\begin{samepage}
 \subsubsection{Integer linear programming formulation (ILP)}
 The ILP model uses $N^2$ binary variables $x_{i,j}$, where $x_{i,j}=1$ exactly when cell $(i,j)$ contains a queen. For $N\geq2$, four families of linear constraints enforce non-attacking placement:
 \begin{align}
-& \sum_{j=1}^{N} x_{i,j} = 1 \quad \forall i \in \{1, \dots, N\} \quad \text{(Row constraints)} \\
-& \sum_{i=1}^{N} x_{i,j} = 1 \quad \forall j \in \{1, \dots, N\} \quad \text{(Column constraints)} \\
-& \sum_{\substack{1 \leq i, j \leq N \\ i - j = d}} x_{i,j} \leq 1 \quad \forall d \in \{-(N-2), \dots, N-2\} \quad \text{(Main diagonals)} \\
+& \sum_{j=1}^{N} x_{i,j} = 1 \quad \forall i \in \{1, \dots, N\} \quad \text{(Row constraints)} \\*
+& \sum_{i=1}^{N} x_{i,j} = 1 \quad \forall j \in \{1, \dots, N\} \quad \text{(Column constraints)} \\*
+& \sum_{\substack{1 \leq i, j \leq N \\ i - j = d}} x_{i,j} \leq 1 \quad \forall d \in \{-(N-2), \dots, N-2\} \quad \text{(Main diagonals)} \\*
 & \sum_{\substack{1 \leq i, j \leq N \\ i + j = s}} x_{i,j} \leq 1 \quad \forall s \in \{3, \dots, 2N-1\} \quad \text{(Anti-diagonals)}
 \end{align}
 
 
 Singleton diagonals are omitted because their inequalities are redundant. For $N\geq2$, each ILP model therefore has $N^2$ binary variables and $6N-6$ linear constraints. Gurobi and CPLEX MIP use a zero objective; CBC maximizes the queen count, which is fixed at $N$ by the row equations and does not change the feasible set. This objective convention is retained with the original CBC measurements.
+\end{samepage}
 
 \subsection{Complexity comparison}
 Table~\ref{tab:complexity} gives asymptotic counts for the complete SAT models. An $N\times N$ board has $N$ rows, $N$ columns, and $O(N)$ diagonals, each with at most $N$ cells.
 
-\begin{table}
+\begin{table}[!htbp]
 \centering
 \caption{Asymptotic size of the N-Queens SAT encodings}
 \label{tab:complexity}
@@ -286,7 +289,7 @@ Table~\ref{tab:sat_sizes} reports generated sizes before preprocessing. The Sequ
 
 At $N=100$, Binary has the lowest SAT median, 0.534~s, although its formula has more clauses than Commander or Product. Product is lowest at $N=150$ (1.162~s); Commander is lowest at $N=200$ (2.252~s). Sequential requires 108.028~s at $N=150$ and reaches the deadline at $N=200$. Formula size alone therefore does not explain the observed ordering. Figure~\ref{fig:performance_comparison} separates solver invocation time from construction cost.
 
-\begin{figure}
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.96\linewidth]{figures/solving_time_comparison.pdf}
 \caption{Median solver invocation time at the five common board sizes; both axes are logarithmic. Deadline cells have no completion-time point. Lines connect successful measured sizes and do not imply monotone scaling.}
@@ -298,7 +301,7 @@ At $N=200$, CP Optimizer records a median of 0.064~s, compared with 0.474~s for 
 
 Figure~\ref{fig:sat_vs_exact} compares exact baselines with the lowest measured SAT median at each size. That SAT series is selected retrospectively among five encodings and is not one fixed method. The same ten methods are attempted at every size, unlike the unequal coverage of the archive.
 
-\begin{figure}
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.96\linewidth]{figures/sat_vs_exact.pdf}
 \caption{Median construction plus solver invocation time at common sizes, with a logarithmic time axis. Best SAT selects the lowest SAT median per size; omitted CBC bars are deadline cells. Measurements retain separate session provenance.}
@@ -307,7 +310,7 @@ Figure~\ref{fig:sat_vs_exact} compares exact baselines with the lowest measured 
 
 The cactus plot in Figure~\ref{fig:cactus_plot} sorts each method's successful size-level medians. Every method attempts the same five board sizes. Sequential ends at four successes and CBC at three; a cutoff duration is not inserted as a solved runtime. Three repetitions per size are used to estimate a median, not treated as independent problem instances.
 
-\begin{figure}
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.96\linewidth]{figures/cactus_plot.pdf}
 \caption{Cactus plot of sorted median construction plus solver invocation times over five common board sizes. The ordinate is time per size, not cumulative time; shorter curves indicate recorded deadlines.}
