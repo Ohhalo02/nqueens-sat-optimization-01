@@ -11,3 +11,5 @@
 *.png binary
 *.jpeg binary
 *.zip binary
+
+report/** linguist-documentation
